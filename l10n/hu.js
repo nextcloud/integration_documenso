@@ -3,6 +3,7 @@ OC.L10N.register(
     {
     "Completed" : "Teljesített",
     "Draft" : "Piszkozat",
+    "More documents" : "További dokumentumok",
     "Bad credentials" : "Hibás hitelesítő adatok",
     "Bad HTTP method" : "Hibás HTTP metódus",
     "Connected accounts" : "Kapcsolt fiókok",
