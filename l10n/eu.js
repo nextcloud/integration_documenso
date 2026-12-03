@@ -4,6 +4,7 @@ OC.L10N.register(
     "Documenso" : "Documenso",
     "Completed" : "Osatua",
     "Draft" : "Zirriborroa",
+    "More documents" : "Dokumentu gehiago",
     "Bad credentials" : "Kredentzial okerrak",
     "Bad HTTP method" : "HTTP metodo okerra",
     "Connected accounts" : "Konektatutako kontuak",
