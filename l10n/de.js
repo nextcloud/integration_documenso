@@ -17,7 +17,7 @@ OC.L10N.register(
     "Document distributed successfully" : "Dokument wurde verteilt",
     "Failed to distribute document" : "Dokument konnte nicht verteilt werden",
     "Failed to request signature with Documenso" : "Signaturanforderung bei Documenso fehlgeschlagen",
-    "Please allow pop-up windows." : "Bitte erlaube Pop-up-Fenster.",
+    "Please allow pop-up windows." : "Pop-Up-Fenster erlauben.",
     "Request a signature via Documenso" : "Eine Signatur über Documenso anfordern",
     "Users or email addresses" : "Benutzernamen oder E-Mail-Adressen",
     "Nextcloud users or email addresses" : "Nextcloud Benutzer oder E-Mail-Adressen",
