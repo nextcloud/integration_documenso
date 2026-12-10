@@ -4,6 +4,7 @@ OC.L10N.register(
     "Completed" : "Fullført",
     "Connected accounts" : "Tilkopla kontoar",
     "Cancel" : "Cancel",
-    "OK" : "Greitt"
+    "OK" : "Greitt",
+    "No recommendations. Start typing." : "Ingen forslag. Begynn å skrive."
 },
 "nplurals=2; plural=(n != 1);");
