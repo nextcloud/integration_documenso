@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\Documenso\Controller;
 
 use OCA\Documenso\AppInfo\Application;
+use OCA\Documenso\AuditLog\AuditLogger;
 use OCA\Documenso\AuditLog\Operation;
 use OCA\Documenso\Service\DocumensoAPIService;
 use OCA\Documenso\Service\UtilsService;
@@ -14,7 +15,6 @@ use OCP\AppFramework\Http\Attribute\FrontpageRoute;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\Attribute\PasswordConfirmationRequired;
 use OCP\AppFramework\Http\DataResponse;
-use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IConfig;
 use OCP\IL10N;
 use OCP\IRequest;
@@ -30,7 +30,7 @@ class DocumensoController extends Controller {
 		private IURLGenerator $urlGenerator,
 		private DocumensoAPIService $documensoAPIService,
 		private UtilsService $utilsService,
-		private IEventDispatcher $eventDispatcher,
+		private AuditLogger $auditLogger,
 		private ?string $userId,
 	) {
 		parent::__construct($AppName, $request);
@@ -77,14 +77,13 @@ class DocumensoController extends Controller {
 		if (isset($signResult['error'])) {
 			return new DataResponse($signResult, 401);
 		}
-		$this->eventDispatcher->dispatchTyped(Operation::FileSentForSignature->event(
-			'File %s was sent to Documenso for signature by %d recipients, including the users %s',
+		$this->auditLogger->log(Operation::FileSentForSignature, 'File %s was sent to Documenso for signature by %d recipients',
 			[
 				'fileId' => $fileId,
 				'recipientCount' => count($targetEmails) + count($targetUserIds),
 				'targetUserIds' => implode(', ', $targetUserIds),
-			],
-		));
+			]
+		);
 		return new DataResponse($signResult);
 	}
 
@@ -108,10 +107,9 @@ class DocumensoController extends Controller {
 		if (isset($result['error'])) {
 			return new DataResponse($result, Http::STATUS_BAD_REQUEST);
 		}
-		$this->eventDispatcher->dispatchTyped(Operation::DocumentDistributed->event(
-			'Documenso document %s was distributed to its recipients',
+		$this->auditLogger->log(Operation::DocumentDistributed, 'Documenso document %s was distributed to its recipients',
 			['documentId' => $documentId],
-		));
+		);
 		return new DataResponse($result);
 	}
 
@@ -137,18 +135,16 @@ class DocumensoController extends Controller {
 		}
 		if (isset($values['token'])) {
 			if ($values['token'] === '') {
-				$this->eventDispatcher->dispatchTyped(Operation::AccountDisconnected->event(
-					'Documenso account was disconnected for user %s',
+				$this->auditLogger->log(Operation::AccountDisconnected, 'Documenso account was disconnected for user %s',
 					['userId' => $this->userId],
-				));
+				);
 			} else {
-				$this->eventDispatcher->dispatchTyped(Operation::AccountConnected->event(
-					'Documenso account was connected for user %s with server %s',
+				$this->auditLogger->log(Operation::AccountConnected, 'Documenso account was connected for user %s with server %s',
 					[
 						'userId' => $this->userId,
 						'url' => $this->config->getUserValue($this->userId, Application::APP_ID, 'url'),
 					],
-				));
+				);
 			}
 		}
 
