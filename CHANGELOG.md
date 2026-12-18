@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.3.0 - 2026-12-18
+
+### Added
+- NC 36 support
+- audit logging
+- storing of signed documents
+- showing document status in the Files view
+
+### Changed
+- updated dependencies
+
 ## 2.2.0 - 2026-07-22
 
 ### Added
