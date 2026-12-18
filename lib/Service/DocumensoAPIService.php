@@ -203,29 +203,22 @@ class DocumensoAPIService {
 
 	/**
 	 * Download the signed PDF for a completed Documenso document.
+	 * The v2 endpoint returns the PDF itself and works with every Documenso storage transport,
+	 * whereas the v1 endpoint only returns a pre-signed URL when Documenso stores files in S3.
+	 * See https://openapi.documenso.com/reference#tag/document/get/document/{documentId}/download
 	 *
 	 * @return array{content: string}|array{error: string}
 	 */
 	public function downloadSignedDocument(string $userId, int $documentId): array {
 		$baseUrl = $this->config->getUserValue($userId, Application::APP_ID, 'url');
-		$result = $this->apiRequest($baseUrl, $userId, 'api/v1/documents/' . $documentId . '/download');
+		$result = $this->apiRequest($baseUrl, $userId, 'api/v2/document/' . $documentId . '/download', rawResponse: true);
 		if (isset($result['error'])) {
-			return ['error' => is_string($result['error']) ? $result['error'] : 'Failed to get signed document download'];
+			return ['error' => is_string($result['error']) ? $result['error'] : 'Failed to download signed document'];
 		}
-		if (!isset($result['downloadUrl']) || !is_string($result['downloadUrl']) || $result['downloadUrl'] === '') {
-			return ['error' => 'Missing download URL for signed document'];
+		if (!str_starts_with($result['contentType'] ?? '', 'application/pdf')) {
+			return ['error' => 'Failed to download signed document'];
 		}
-
-		try {
-			$response = $this->client->get($result['downloadUrl']);
-			if ($response->getStatusCode() !== 200) {
-				return ['error' => 'Failed to download signed document'];
-			}
-			return ['content' => (string)$response->getBody()];
-		} catch (ServerException|ClientException|ConnectException $e) {
-			$this->logger->warning('Documenso signed download error: ' . $e->getMessage(), ['app' => Application::APP_ID]);
-			return ['error' => $e->getMessage()];
-		}
+		return ['content' => $result['content']];
 	}
 
 	/**
@@ -251,11 +244,12 @@ class DocumensoAPIService {
 	 * @param string $endPoint
 	 * @param array<string, string[]|string|int|bool> $params
 	 * @param string $method
-	 * @return array request result
+	 * @param bool $rawResponse return the response body as is instead of decoding it as JSON
+	 * @return array request result, ['content' => body, 'contentType' => header] when $rawResponse is true
 	 * @throws Exception
 	 */
 	public function apiRequest(string $baseUrl, string $userId,
-		string $endPoint = '', array $params = [], string $method = 'GET'): array {
+		string $endPoint = '', array $params = [], string $method = 'GET', bool $rawResponse = false): array {
 		$token = $this->utilsService->getEncryptedUserValue($userId, 'token');
 
 		$url = $baseUrl . $endPoint;
@@ -303,9 +297,14 @@ class DocumensoAPIService {
 
 			if ($respCode >= 400) {
 				return ['error' => $this->l10n->t('Bad credentials')];
-			} else {
-				return json_decode($body, true);
 			}
+			if ($rawResponse) {
+				return [
+					'content' => (string)$body,
+					'contentType' => $response->getHeader('Content-Type'),
+				];
+			}
+			return json_decode($body, true);
 		} catch (ServerException|ClientException $e) {
 			$response = $e->getResponse();
 			$body = (string)$response->getBody();
