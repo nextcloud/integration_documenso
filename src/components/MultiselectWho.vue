@@ -45,6 +45,7 @@
 import { getCurrentUser } from '@nextcloud/auth'
 import { generateOcsUrl } from '@nextcloud/router'
 import { showError } from '@nextcloud/dialogs'
+import '@nextcloud/dialogs/style.css'
 import axios from '@nextcloud/axios'
 
 import NcAvatar from '@nextcloud/vue/components/NcAvatar'
