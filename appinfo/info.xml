@@ -4,8 +4,8 @@
 	<name>Integration Documenso</name>
 	<summary>Sign files via Documenso Service.</summary>
 	<description>Sign files via Documenso Service.</description>
-	<version>2.2.0</version>
-	<licence>agpl</licence>
+	<version>2.3.0</version>
+	<licence>AGPL-3.0-or-later</licence>
 	<author mail="jana.peper@nextcloud.com">Jana Peper</author>
 	<namespace>Documenso</namespace>
 	<category>files</category>
@@ -17,7 +17,7 @@
 	<screenshot>https://github.com/nextcloud/integration_documenso/blob/main/img/screenshot_documenso_3.png?raw=true</screenshot>
 	<screenshot>https://github.com/nextcloud/integration_documenso/blob/main/img/screenshot_documenso_4.png?raw=true</screenshot>
 	<dependencies>
-		<nextcloud min-version="33" max-version="35"/>
+		<nextcloud min-version="33" max-version="36"/>
 	</dependencies>
 	<settings>
 		<personal>OCA\Documenso\Settings\Personal</personal>

@@ -104,6 +104,7 @@ import DocumensoIcon from './icons/DocumensoIcon.vue'
 import axios from '@nextcloud/axios'
 import { generateUrl } from '@nextcloud/router'
 import { showError, showSuccess } from '@nextcloud/dialogs'
+import '@nextcloud/dialogs/style.css'
 export default {
 	name: 'DocumensoModal',
 
