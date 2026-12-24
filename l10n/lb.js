@@ -4,6 +4,7 @@ OC.L10N.register(
     "Completed" : "Erfëllt",
     "Cancel" : "Cancel",
     "OK" : "OK",
-    "Who?" : "Wien?"
+    "Who?" : "Wien?",
+    "No recommendations. Start typing." : "Keng Virschléi. Fänk un ze tippen."
 },
 "nplurals=2; plural=(n != 1);");

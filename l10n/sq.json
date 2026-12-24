@@ -1,6 +1,7 @@
 { "translations": {
     "Completed" : "Të plotësuara",
     "Cancel" : "Anuloje",
-    "OK" : "OK"
+    "OK" : "OK",
+    "No recommendations. Start typing." : "Nuk ka rekomandime. Filloni të shkruani."
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }
