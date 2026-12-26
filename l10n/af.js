@@ -3,6 +3,7 @@ OC.L10N.register(
     {
     "Completed" : "Voltooid",
     "Cancel" : "Cancel",
-    "OK" : "OK"
+    "OK" : "OK",
+    "No recommendations. Start typing." : "Geen aanbevelings nie. Begin tik."
 },
 "nplurals=2; plural=(n != 1);");

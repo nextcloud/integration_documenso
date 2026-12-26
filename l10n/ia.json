@@ -1,6 +1,7 @@
 { "translations": {
     "Completed" : "Completate",
     "Cancel" : "Cancel",
-    "OK" : "OK"
+    "OK" : "OK",
+    "No recommendations. Start typing." : "Nulle recommendationes. Comencia a scriber."
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

@@ -3,6 +3,7 @@ OC.L10N.register(
     {
     "Completed" : "Completate",
     "Cancel" : "Cancel",
-    "OK" : "OK"
+    "OK" : "OK",
+    "No recommendations. Start typing." : "Nulle recommendationes. Comencia a scriber."
 },
 "nplurals=2; plural=(n != 1);");

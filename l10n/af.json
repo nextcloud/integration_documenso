@@ -1,6 +1,7 @@
 { "translations": {
     "Completed" : "Voltooid",
     "Cancel" : "Cancel",
-    "OK" : "OK"
+    "OK" : "OK",
+    "No recommendations. Start typing." : "Geen aanbevelings nie. Begin tik."
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }
