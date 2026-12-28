@@ -34,7 +34,7 @@ OC.L10N.register(
     "Who?" : "誰？",
     "Users or groups" : "使用者或群組",
     "Impossible to get user/group/circle list" : "無法取得使用者／群組／小圈圈清單",
-    "No recommendations. Start typing." : "沒有建議。請開始輸入。",
+    "No recommendations. Start typing." : "無建議。請開始輸入。",
     "Documenso options saved" : "已儲存 Documenso 選項",
     "Failed to save Documenso options" : "儲存 Documenso 選項失敗",
     "Documenso integration" : "Documenso 整合",
