@@ -9,7 +9,7 @@ OC.L10N.register(
     "Draft" : "ฉบับร่าง",
     "Waiting for signatures" : "กำลังรอลายเซ็น",
     "More documents" : "เอกสารเพิ่มเติม",
-    "Bad credentials" : "ข้อมูลรับรองไม่ถูกต้อง",
+    "Bad credentials" : "ข้อมูลประจำตัวไม่ถูกต้อง",
     "Bad HTTP method" : "เมธอด HTTP ไม่ถูกต้อง",
     "Connected accounts" : "บัญชีที่เชื่อมต่อ",
     "Integration Documenso" : "การผสานรวม Documenso",
